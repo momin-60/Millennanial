@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Millennial — R.J. Mullings
+    </title>
+    <meta name="description" content="A gripping crime drama exploring the modern day struggles of education, society and justice. Millennial by R.J. Mullings." />
+    <!-- Social sharing -->
+    <meta property="og:title" content="Millennial — R.J. Mullings" />
+    <meta property="og:description" content="A gripping crime drama exploring the modern day struggles of education, society and justice." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="cover.jpg" />
+    <style>
+      :root{
+      --bg0:#070b12;
+      --bg1:#0b1220;
+      --panel: rgba(255,255,255,.06);
+      --border: rgba(255,255,255,.12);
+      --text:#f3f7ff;
+      --muted: rgba(243,247,255,.72);
+
+      --blue:#4aa3ff;
+      --blue2:#a8d6ff;
+      --burgundy:#7a1f2c;
+      --gold:#d7b56d;
+
+      --shadow: 0 18px 50px rgba(0,0,0,.45);
+      --radius: 18px;
+      --max: 1120px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, &#34;Apple Color Emoji&#34;,&#34;Segoe UI Emoji&#34;;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(74,163,255,.18), transparent 60%),
+        radial-gradient(900px 500px at 92% 10%, rgba(122,31,44,.16), transparent 65%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      line-height:1.55;
+    }
+
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding: 28px 18px 80px;}
+
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(160%) blur(12px);
+      background: rgba(7,11,18,.55);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:14px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800; letter-spacing:.08em; text-transform:uppercase; font-size:14px;
+    }
+    .mark{
+      width:12px; height:12px; border-radius:99px;
+      background: linear-gradient(135deg, var(--blue), var(--gold));
+      box-shadow: 0 0 0 3px rgba(255,255,255,.06);
+    }
+    nav a{
+      text-decoration:none;
+      opacity:.86;
+      font-size:14px;
+      margin-left:14px;
+    }
+    nav a:hover{opacity:1; text-decoration:underline}
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:12px 16px; border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      text-decoration:none;
+      font-weight:700;
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+      white-space:nowrap;
+      cursor:pointer;
+    }
+    .btn:hover{background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.18)}
+    .btn:active{transform: translateY(1px)}
+    .btn.primary{
+      border:0;
+      color:#06101f;
+      background: linear-gradient(135deg, var(--blue), var(--blue2));
+      box-shadow: 0 14px 34px rgba(74,163,255,.18);
+    }
+    .btn.gold{
+      border:0;
+      color:#120b06;
+      background: linear-gradient(135deg, var(--gold), rgba(215,181,109,.55));
+      box-shadow: 0 14px 34px rgba(215,181,109,.14);
+    }
+
+    .hero{
+      padding: 54px 0 28px;
+      display:grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 26px;
+      align-items:center;
+    }
+    .kicker{
+      color: var(--muted);
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      font-weight:800;
+      font-size:12px;
+    }
+    h1{
+      margin: 10px 0 10px;
+      font-size: clamp(38px, 4.6vw, 62px);
+      line-height: 1.03;
+      letter-spacing:.02em;
+    }
+    .sub{
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 60ch;
+      margin: 0 0 16px;
+    }
+    .metaRow{
+      display:flex; flex-wrap:wrap; gap:10px;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .pill{
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+
+    .card{
+      border:1px solid rgba(255,255,255,.10);
+      background: var(--panel);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .coverCard{padding:16px}
+    .coverCard img{
+      width:100%;
+      height:auto;
+      display:block;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.25);
+    }
+    .coverNote{
+      margin-top:12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .grid{
+      margin-top: 26px;
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+    section{scroll-margin-top: 88px}
+    .span-7{grid-column: span 7}
+    .span-5{grid-column: span 5}
+    .span-6{grid-column: span 6}
+    .span-12{grid-column: span 12}
+    .panel{padding: 22px}
+
+    h2{margin:0 0 10px; font-size: 24px}
+    h3{margin:0 0 8px; font-size: 18px}
+    p{margin:0 0 12px}
+    ul{margin: 10px 0 0 18px; color: var(--muted)}
+    .muted{color: var(--muted)}
+    .split{
+      display:grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    .quote{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .accentLine{
+      height:1px; width:100%;
+      background: linear-gradient(90deg, rgba(74,163,255,.0), rgba(74,163,255,.55), rgba(215,181,109,.45), rgba(122,31,44,.0));
+      margin: 16px 0;
+    }
+
+    label{display:block; font-size:13px; color:var(--muted); margin:10px 0 6px}
+    input, textarea{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.22);
+      color: var(--text);
+      outline:none;
+      font: inherit;
+    }
+    textarea{min-height: 120px; resize: vertical}
+    .row{display:grid; grid-template-columns: 1fr 1fr; gap: 12px}
+
+    video{width:100%; border-radius:14px; border:1px solid rgba(255,255,255,.10); background: rgba(0,0,0,.25);}
+
+    footer{
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.10);
+      color: var(--muted);
+      font-size: 14px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    @media (max-width: 920px){
+      header{position:relative}
+      .hero{grid-template-columns: 1fr; padding-top: 34px}
+      .span-7,.span-6,.span-5,.span-12{grid-column: span 12}
+      .split{grid-template-columns: 1fr}
+      nav{display:none}
+    }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav">
+        <div class="brand">
+          <span class="mark"></span>
+          <span>          Millennial
+</span>
+        </div>
+        <nav aria-label="Primary">
+          <a href="#about">          About
+</a>
+          <a href="#themes">          Themes
+</a>
+          <a href="#reviews">          Media
+</a>
+          <a href="#schools">          Schools
+</a>
+          <a href="#buy">          Buy
+</a>
+          <a href="#author">          Author
+</a>
+          <a href="#contact">          Contact
+</a>
+        </nav>
+        <a class="btn gold" href="#buy">        Available now
+</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero" id="top">
+        <div>
+          <div class="kicker">
+            Young Adult • Crime Thriller • Mystery • Contemporary
+          </div>
+          <h1>
+            Millennial
+          </h1>
+          <p class="sub">
+            <strong>            A gripping crime drama
+</strong>
+            exploring the modern day struggles of
+            <strong>            education, society and justice
+</strong>
+            .
+          </p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:10px;">
+            <a class="btn primary" href="https://www.amazon.co.uk/dp/B0FXBNJVYP" target="_blank" rel="noreferrer">            Buy on Amazon
+</a>
+            <a class="btn" href="#about">            Read more
+</a>
+            <a class="btn" href="/press" rel="noreferrer" target="_blank">            Press kit
+</a>
+            <a class="btn gold" href="https://www.tiktok.com/@millennialbook">            TikTok
+</a>
+          </div>
+          <div class="metaRow">
+            <span class="pill">            <strong>            Author:
+</strong>
+            R.J. Mullings
+</span>
+            <span class="pill">            <strong>            Release:
+</strong>
+            27 October 2025
+</span>
+            <span class="pill">            <strong>            Formats:
+</strong>
+            Paperback &amp; eBook
+</span>
+          </div>
+          <div class="accentLine">
+          </div>
+          
+          <!-- Perfect for readers who enjoy box -->
+          <div class="quote" style="margin-bottom: 14px;">
+            <h3 style="margin:0 0 6px;">
+              Perfect for readers who enjoy
+            </h3>
+            <p class="muted" style="margin:0;">
+              high-stakes school drama, moral dilemmas, tense confrontations, and contemporary realism.
+            </p>
+          </div>
+          
+          <!-- Core promise box -->
+          <div class="quote">
+            <h3 style="margin:0 0 6px;">
+              Core promise
+            </h3>
+            <p class="muted" style="margin:0;">
+              Millennial is a powerful contemporary play exploring the realities faced by young people growing up in modern Britain. Through themes of knife crime, disconnection within education, and the pressure of being exposed to adult responsibilities too early, the play gives voice to a generation navigating uncertainty and identity.
+              <br><br>
+              Acting as a catalyst for reflection, Millennial offers an emotional and thought-provoking experience that encourages audiences to question societal attitudes towards youth and responsibility.
+              <br><br>
+              Ideal for classroom reading, performance, and spoken language and literature assessment, Millennial is suitable for KS3 English and easily adaptable for KS4. The play provides rich opportunities to explore characterisation, social issues in early 21st-century England, and language and literature analysis in line with National Curriculum objectives.
+              <br><br>
+              Teaching resources are available separately.
+            </p>
+          </div>
+          
+        </div>
+        <aside class="card coverCard" aria-label="Book cover">
+          <img src="Assest/cover.jpg" alt="Cover of Millennial by R.J. Mullings" />
+        </aside>
+      </section>
+      <div class="grid">
+        <section id="about" class="card panel span-7">
+          <h2>
+            About the book
+          </h2>
+          <p class="muted">
+            <em>            Millennial
+</em>
+            is a powerful contemporary play exploring the realities faced by young people growing up in modern Britain. Through themes of knife crime, disconnection within education, and the pressure of being exposed to adult responsibilities too early, the play gives voice to a generation navigating uncertainty and identity.
+            <br><br>
+            Acting as a catalyst for reflection, Millennial offers an emotional and thought-provoking experience that encourages audiences to question societal attitudes towards youth and responsibility.
+            <br><br>
+            Ideal for classroom reading, performance, and spoken language and literature assessment, Millennial is suitable for KS3 English and easily adaptable for KS4. The play provides rich opportunities to explore characterisation, social issues in early 21st-century England, and language and literature analysis in line with National Curriculum objectives.
+            <br><br>
+            Teaching resources are available separately.
+            <br><br>
+            millennialenquiriesuk@gmail.com
+          </p>
+        </section>
+        <section class="card panel span-5">
+          <h2>
+            Details
+          </h2>
+          <p class="muted" style="margin-bottom:10px;">
+            <strong>            Title:
+</strong>
+            Millennial
+            <br />
+            <strong>            Author:
+</strong>
+            R.J. Mullings
+            <br />
+            <strong>            Genres:
+</strong>
+            YA Fiction, Crime Thriller, Mystery, Contemporary
+            <br />
+            <strong>            Release date:
+</strong>
+            27 October 2025
+            <br />
+            <strong>            Available:
+</strong>
+            Amazon (Paperback &amp; eBook)
+          </p>
+          <div class="quote">
+            <strong>            Sentence hook
+</strong>
+            <br />
+            <span class="muted">            A Gripping Crime Drama Exploring the Modern Day Struggles of Education, Society and Justice.
+</span>
+          </div>
+        </section>
+        <section id="themes" class="card panel span-6">
+          <h2>
+            Themes
+          </h2>
+          <ul>
+            <li>
+              Education and opportunity — the cost of falling behind
+            </li>
+            <li>
+              Identity and belonging — reputation, loyalty, peer pressure
+            </li>
+            <li>
+              <strong>              Anti-knife crime
+</strong>
+              — highlighting the real-life consequences of violence and the importance of safer choices
+            </li>
+            <li>
+              Choices and consequences — how one decision can change a future
+            </li>
+            <li>
+              Justice and accountability — truth, silence, and what comes next
+            </li>
+          </ul>
+        </section>
+        <section class="card panel span-6">
+          <h2>
+            For book clubs &amp; schools
+          </h2>
+          <p class="muted">
+            For discussion questions, event availability, bulk purchases, or media requests:
+          </p>
+          <a class="btn gold" href="mailto:Millennialenquiriesuk@gmail.com?subject=Millennial%20School%20or%20Media%20Enquiry">          Email enquiries
+</a>
+          <p class="muted" style="margin-top:12px; margin-bottom:0;">
+            Press assets are available via the
+            <a href="Millennial_Press_Kit.zip" download="">            press kit ZIP
+</a>
+            .
+          </p>
+        </section>
+        <section id="reviews" class="card panel span-12">
+          <h2>
+            Reviews &amp; Media
+          </h2>
+          <div class="split">
+            <div class="quote">
+              <h3 style="margin:0 0 6px;">
+                BBC Radio
+              </h3>
+              <p class="muted" style="margin:0 0 10px;">
+                R.J. Mullings discusses
+                <em>                Millennial
+</em>
+                , its inspiration, and themes around education, society and justice.
+              </p>
+              <video controls="" preload="metadata">
+                <source src="bbc-interview.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+              <p class="muted" style="margin:10px 0 0;">
+                <a class="btn" href="bbc-interview.mp4" download="">                Download interview
+</a>
+              </p>
+            </div>
+            <div class="quote">
+              <h3 style="margin:0 0 6px;">
+                Reader reviews
+              </h3>
+              <p class="muted" style="margin:0 0 10px;">
+                Add your favourite review lines here (short, punchy quotes work best). I'll format them once you paste them.
+              </p>
+              <div class="quote" style="margin-top:10px;">
+                <p style="margin:0;">
+                  <strong>                  "Paste a short review quote here."
+</strong>
+                </p>
+                <p class="muted" style="margin:6px 0 0;">
+                  — Amazon reviewer
+                </p>
+              </div>
+              <div class="quote" style="margin-top:10px;">
+                <p style="margin:0;">
+                  <strong>                  "Paste another short review quote here."
+</strong>
+                </p>
+                <p class="muted" style="margin:6px 0 0;">
+                  — Amazon reviewer
+                </p>
+              </div>
+              <p class="muted" style="margin:12px 0 0;">
+                <a class="btn primary" href="https://www.amazon.co.uk/dp/B0FXBNJVYP" target="_blank" rel="noreferrer">                See more on Amazon
+</a>
+              </p>
+            </div>
+          </div>
+          <p class="muted" style="margin-top:14px; margin-bottom:0;">
+            If you paste 3–5 Amazon review snippets you want featured, I'll drop them in and tighten the wording.
+          </p>
+        </section>
+        <section id="schools" class="card panel span-12">
+          <h2>
+            KS3 / KS4 School Offer
+          </h2>
+          <p class="muted">
+            <strong>            Millennial
+</strong>
+            is a contemporary play script designed to support
+            <strong>            KS3 Year 9
+</strong>
+            and act as a transition text into
+            <strong>            KS4 GCSE English
+</strong>
+            . Schools can access a complete teaching package including
+            <strong>            full lesson resources
+</strong>
+            .
+          </p>
+          <div class="split">
+            <div class="quote">
+              <h3 style="margin:0 0 6px;">
+                Full lesson resources
+              </h3>
+              <ul>
+                <li>
+                  <strong>                  22-lesson Medium-Term Plan
+</strong>
+                  (one half-term)
+                </li>
+                <li>
+                  <strong>                  Lesson PowerPoints
+</strong>
+                  for every lesson
+                </li>
+                <li>
+                  <strong>                  Differentiated support documents
+</strong>
+                  with learning scaffolding
+                </li>
+                <li>
+                  Knowledge organisers, assessment tasks, spoken language activities and more
+                </li>
+                <li>
+                  Optional
+                  <strong>                  author workshop
+</strong>
+                  delivered by R.J. Mullings
+                </li>
+              </ul>
+            </div>
+            <div class="quote">
+              <h3 style="margin:0 0 6px;">
+                Bundle packages
+              </h3>
+              <p class="muted" style="margin:0 0 10px;">
+                Choose a bundle based on your class set size:
+              </p>
+              <ul>
+                <li>
+                  <strong>                  Classroom Starter Bundle
+</strong>
+                  — 30 copies + FREE Medium-Term Plan
+                </li>
+                <li>
+                  <strong>                  Enhanced Teaching Bundle
+</strong>
+                  — 50 copies + MTP + full lesson PowerPoints + differentiated scaffolding materials
+                </li>
+                <li>
+                  <strong>                  Premium School Experience Bundle
+</strong>
+                  — 80+ copies + full resource suite + author workshop
+                </li>
+              </ul>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+                <a class="btn gold" href="Millennial_KS3_KS4_School_Offer_Pack.docx" download="">                Download school offer pack
+</a>
+                <a class="btn" href="mailto:Millennialenquiriesuk@gmail.com?subject=Millennial%20KS3%20%2F%20KS4%20School%20Bundle%20Enquiry">                Enquire about bundles
+</a>
+              </div>
+              <p class="muted" style="margin:12px 0 0;">
+                Bundle resources are released once schools share the Amazon receipt and complete the declaration form (details inside the offer pack).
+              </p>
+            </div>
+          </div>
+        </section>
+        <section id="buy" class="card panel span-7">
+          <h2>
+            Buy Millennial
+          </h2>
+          <p class="muted">
+            Available on Amazon in paperback and eBook.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+            <a class="btn primary" href="https://www.amazon.co.uk/dp/B0FXBNJVYP" target="_blank" rel="noreferrer">            Amazon UK
+</a>
+            <a class="btn" href="mailto:Millennialenquiriesuk@gmail.com?subject=Millennial%20Bulk%20Order%20Enquiry">            Bulk / school orders
+</a>
+          </div>
+          <p class="muted" style="margin-top:12px; margin-bottom:0;">
+            Formats:
+            <strong>            Paperback
+</strong>
+            •
+            <strong>            eBook
+</strong>
+          </p>
+        </section>
+        <section id="author" class="card panel span-5">
+          <h2>
+            About the author
+          </h2>
+          <p class="muted">
+            R.J. Mullings is a contemporary fiction author and senior leader in education. Beginning his career as an
+            <strong>            English teacher in 2015
+</strong>
+            , he has spent a decade working closely with young people, witnessing first-hand
+          the challenges they face within education and wider society.
+          </p>
+          <p class="muted">
+            Now serving as a
+            <strong>            Vice Principal
+</strong>
+            , Mullings draws on his professional journey to create authentic, socially
+          grounded narratives.
+            <em>            Millennial
+</em>
+            blends crime, mystery, and contemporary drama to explore education, identity,
+          and justice through the lens of lived experience.
+          </p>
+          <p class="muted" style="margin-bottom:0;">
+            Enquiries:
+            <a href="mailto:Millennialenquiriesuk@gmail.com?subject=Millennial%20Enquiry">            Millennialenquiriesuk@gmail.com
+</a>
+          </p>
+        </section>
+        <section id="contact" class="card panel span-12">
+          <h2>
+            Contact
+          </h2>
+          <p class="muted">
+            Email directly:
+            <a href="mailto:Millennialenquiriesuk@gmail.com">            Millennialenquiriesuk@gmail.com
+</a>
+          </p>
+          <form action="mailto:Millennialenquiriesuk@gmail.com" method="post" enctype="text/plain">
+            <div class="row">
+              <div>
+                <label for="name">
+                  Name
+                </label>
+                <input id="name" name="name" autocomplete="name" placeholder="Your name" />
+              </div>
+              <div>
+                <label for="email">
+                  Email
+                </label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
+              </div>
+            </div>
+            <label for="msg">
+              Message
+            </label>
+            <textarea id="msg" name="message" placeholder="Tell us what you're reaching out about…"></textarea>
+            <div style="height:12px"></div>
+            <button class="btn primary" type="submit">
+              Send message
+            </button>
+          </form>
+        </section>
+      </div>
+      <footer>
+        <div>
+          ©
+          <span id="y"></span>
+          R.J. Mullings. All rights reserved.
+        </div>
+        <div class="muted">
+          <a href="/press" rel="noreferrer" target="_blank">          Press kit page
+</a>
+          •
+          <a href="Millennial_Press_Kit.zip" download="">          Download press kit ZIP
+</a>
+          • Enquiries: Millennialenquiriesuk@gmail.com
+        </div>
+      </footer>
+    </main>
+    <script>
+      document.getElementById("y").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
